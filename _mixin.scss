@@ -1,0 +1,21 @@
+@mixin button-color($bg-color,$text-color,$hover-color,$focus-color ){
+background-color: $bg-color;
+color: $text-color;
+
+  &:hover{
+background-color: $hover-color;
+  }
+  &:focus{
+    outline: solid $focus-color;
+  }
+
+  &:disabled{
+opacity: 0.4;
+ &:hover{
+  background-color: $bg-color;
+ }
+ &:focus{
+  outline: unset;
+ }
+  }
+}

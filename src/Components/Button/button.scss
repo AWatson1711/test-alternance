@@ -1,0 +1,81 @@
+@import "/variables";
+@import "/mixin";
+
+.btn{
+  border-radius: 8px;
+  border: $stroke-primary 1px solid;
+  gap: 10px;
+  margin-right: 0;
+  padding: 0;
+  min-width: min-content;
+  cursor: pointer;
+  
+
+
+    & .badge{
+      border-radius: 4px;
+      background-color:rgba(255, 255, 255, 0.200);
+      padding: 5px 8px;
+      width: min-content;
+      height: min-content;
+      gap: 8px;
+    }
+  
+  & .addon{
+    border-left: 1px solid rgba(0, 0, 0, 0.3);
+    gap: 8px;
+    right: 0px;
+    padding:8px 12px ;
+    position: relative;
+  }
+  & .group{
+    padding:8px 12px ;
+    gap: 8px;
+  }
+}
+
+.flex{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  &.fd-column{
+    flex-direction: column;
+  }
+}
+
+/*.primary{
+  background-color: $primary;
+  color:$invert;
+
+  &:hover{
+    background-color: $primary-hover;
+  }
+  &:focus{
+outline: solid $stroke-primary;
+  }
+}*/
+
+.primary{
+  @include button-color($primary, $invert, $primary-hover, $stroke-primary)
+}
+
+.secondary{
+  @include button-color($secondary,$body-color,$secondary-hover, $stroke-primary )
+}
+
+.secondary-without-border{
+  border: unset;
+  &:focus{
+    background-color: $secondary-hover;
+  }
+  @include button-color($secondary,$body-color,$secondary-hover, $stroke-primary)
+ 
+}
+
+.descrutive{
+  & .badge{
+    background-color:rgba(0, 0, 0, 0.2);
+  }
+  @include button-color($destructive,$invert,$destructive-hover,$stroke-primary)
+}
