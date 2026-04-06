@@ -1,75 +1,41 @@
-# React + TypeScript + Vite
+# Test alternance front-end Uxer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Réalisation d'un test technique pour une entrée en alternance chez Uxer, création d'un composant button reutilisable
 
-Currently, two official plugins are available:
+### Installation
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Pour installé le projet
 
-## React Compiler
+Sur GitHub, naviguez sur la page principal des repository.
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+Au dessus des listes de fichiers, cliquez sur Code.
 
-Note: This will impact Vite dev & build performances.
+Pour cloner le repository avec HTTPS, cliquer sur "HTTPS" .
 
-## Expanding the ESLint configuration
+Pour cloner le repository avec une clé SSH, ajouté un certificat donner par votre organisation, cliquer sur SSH, ensuite copier .
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+pour cloner le repository avec GitHub CLI, cliquer sur GitHub CLI, ensuite copier .
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Ouvrez le Terminal sur votre éditeur de texte.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+Remplacez le chemin de travail actuel par l’emplacement où vous voulez mettre le repository cloné.
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+Tapez git clone, puis collez l’URL que vous avez copiée précédemment.
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+git clone https://github.com/AWatson1711/test-alternance.git
+Appuyez sur Entrée pour créer votre clone local.
+Installez les packages NPM
+npm install
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+Vous devrez arriver sur une page blanche affichant un bouton
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Démarrage
+
+Aller sur le terminal et lancer:
+npm run dev pour lancer l'application
+
+## Fait avec
+
+* SCSS
+* Typescript
+* React
