@@ -1,21 +1,32 @@
-@mixin button-color($bg-color,$text-color,$hover-color,$focus-color ){
-background-color: $bg-color;
-color: $text-color;
+@mixin button-color($bg-color, $text-color, $hover-color, $focus-color) {
+  background-color: $bg-color;
+  color: $text-color;
 
-  &:hover{
-background-color: $hover-color;
+  &:hover {
+    background-color: $hover-color;
   }
-  &:focus{
+  &:focus {
     outline: solid $focus-color;
   }
 
-  &:disabled{
-opacity: 0.4;
- &:hover{
-  background-color: $bg-color;
- }
- &:focus{
-  outline: unset;
- }
+  &:disabled {
+    opacity: 0.4;
+    &:hover {
+      background-color: $bg-color;
+    }
+    &:focus {
+      outline: unset;
+    }
   }
+}
+
+@mixin button-size($gap-size,$font-size,$icon-size){
+&.flex, .group{
+  gap: $gap-size;
+}
+font-size: $font-size;
+
+.icon{
+  height: $icon-size;
+}
 }

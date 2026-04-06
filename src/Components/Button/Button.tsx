@@ -1,30 +1,21 @@
+import type { Icon } from "@phosphor-icons/react";
 import "./button.scss";
-import type { JSX } from "react";
 
 interface ButtonProps {
   label?: string;
   onClick?: () => void;
   variant?: string;
   disabled?: boolean;
-  IconeLeft?: {
-    icon: JSX.Element;
-    size?: number;
-  };
-  IconeRight?: {
-    icon: JSX.Element;
-    size?: number;
-  };
-  IconeInBorder?: {
-    icon: JSX.Element;
-    size?: number;
-  };
+  IconeLeft?: Icon;
+  IconeRight?: Icon;
+  IconeInBorder?: Icon;
   addon?: string;
   count?: number;
-  badge?: string;
+  size?: "m" | "xs" | "s";
 }
 
 const Button = ({
-  label = "Bouton",
+  label,
   onClick,
   variant = "primary",
   disabled = false,
@@ -32,22 +23,24 @@ const Button = ({
   IconeInBorder,
   IconeRight,
   count,
-  addon,
-  badge,
-}: ButtonProps) => {
+  size = "xs",
+}: // addon,
+ButtonProps) => {
   return (
     <button
       onClick={onClick}
-      className={`btn ${variant} flex`}
+      className={`btn ${variant} flex ${size}`}
       disabled={disabled}
     >
       <div className="flex group">
-        {IconeLeft && IconeLeft?.icon}
+        {IconeLeft && <IconeLeft className="icon" />}
         {label}
-        {IconeRight && IconeRight?.icon}
-        <span className={badge}>{count}</span>
+        {IconeRight && <IconeRight className="icon" />}
+        {count !== undefined && <span className="badge">{count}</span>}
       </div>
-      <div className={addon}>{IconeInBorder && IconeInBorder?.icon}</div>
+      {IconeInBorder && (
+        <div className={"addon flex"}>{<IconeInBorder className="icon" />}</div>
+      )}
     </button>
   );
 };

@@ -1,13 +1,16 @@
 import "./App.scss";
 import Button from "./Components/Button/Button";
-import { CircleIcon, TrashIcon } from "@phosphor-icons/react";
+import { CircleIcon } from "@phosphor-icons/react";
 const App = () => {
   return (
     <div>
-      App div
       <Button
-        label="Clique moi"
-        IconeLeft={{ icon: <TrashIcon size={20} /> }}
+        IconeLeft={CircleIcon}
+        //label="Clique"
+        //IconeRight={CircleIcon}
+        //count={3}
+        //size="s"
+        //IconeInBorder={CircleIcon}
       />
       <button
         className="flex btn descrutive"
